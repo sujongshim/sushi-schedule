@@ -244,42 +244,26 @@
     line-height:1.7; border-top:1px solid var(--line);
   }
 
-  /* ===== 탭 + 면접 후기자료 검색 (추가분) ===== */
-  .tabbar{display:flex;gap:4px;max-width:1480px;margin:0 auto;padding:12px 16px 0}
-  .tabbar button{flex:1;font:inherit;font-size:.95rem;font-weight:600;padding:11px 8px;border:1px solid var(--line);
-    border-bottom:none;border-radius:12px 12px 0 0;background:var(--surface-2);color:var(--ink-soft);cursor:pointer}
-  .tabbar button.active{background:var(--surface);color:var(--accent);border-color:var(--accent)}
-  .rv-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .rv-bar input,.rv-bar select{font:inherit;font-size:1rem;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
-    background:var(--surface);color:var(--ink);outline:none}
-  .rv-bar input{flex:3;min-width:200px}.rv-bar select{flex:1;min-width:120px}
-  .rv-bar input:focus,.rv-bar select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-  .rv-count{color:var(--ink-soft);font-size:.82rem;margin:14px 0 8px}
-  .rv-card{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
-    border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
-  .rv-card .t{flex:1}
-  .rv-card .uni{font-family:"Noto Serif KR",serif;font-size:1.05rem;font-weight:700}
-  .rv-card .type{display:inline-block;font-weight:600;color:var(--ink);padding:1px 6px;border-radius:4px;font-size:.88rem;margin-top:4px;background:linear-gradient(transparent 20%,rgba(255,226,60,.55) 20%)}
-  .rv-card .type:empty{display:none}
-  .rv-card .yr{display:inline-block;font-weight:600;color:var(--ink);padding:1px 6px;border-radius:4px;font-size:.8rem;margin:4px 0 0 4px;background:linear-gradient(transparent 20%,rgba(120,220,150,.5) 20%)}
-  a.rv-btn{padding:8px 14px;border-radius:10px;text-decoration:none;font-size:.82rem;font-weight:600;border:1px solid var(--accent)}
-  a.rv-view{color:var(--accent);background:var(--surface)}
-  a.rv-dl{background:var(--accent);color:var(--bg)}
-  .rv-empty{padding:40px 10px;text-align:center;color:var(--ink-faint)}
-  .rv-note{font-size:.76rem;color:var(--ink-faint);line-height:1.6;margin-top:18px}
+  .titlebar h1{display:flex; align-items:center; gap:12px;}
+  .mk{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:28px;height:28px;flex:none}.mk b{border-radius:6px}
+  .mk b:nth-child(1){background:#5b9cf2}.mk b:nth-child(2){background:#7ec4a0}.mk b:nth-child(3){background:#f4a43c}.mk b:nth-child(4){background:#8f98ad}
+  .titlebar .sub{color:var(--ink-soft); font-size:.82rem;}
+  .titlebar .fwd{font-family:"Noto Serif KR",Georgia,serif;font-weight:700;font-size:.92rem;letter-spacing:-.01em;padding:8px 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;background:transparent;white-space:nowrap}
+  .titlebar .fwd{border:1.5px solid #7ec4a0}
+  .titlebar .fwd{cursor:pointer;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+  .titlebar .fwd:hover{border-color:#4fa67b;color:#2d6b4a;background:#e8f5ee;box-shadow:0 0 0 3px rgba(126,196,160,.35)}
+  .titlebar .fwd{position:relative}
+  .titlebar .fwd::before{content:"";position:absolute;left:-40px;top:50%;width:30px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Cg fill='%23ffd9a0' stroke='%237a4a12' stroke-width='1.3' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='2.5' y='7.5' width='12' height='12' rx='3.5'/%3E%3Crect x='11' y='7' width='17' height='4' rx='2'/%3E%3Crect x='11' y='11.3' width='11' height='3.2' rx='1.6'/%3E%3Crect x='11' y='14.5' width='10' height='3.2' rx='1.6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none;animation:fingerBlink 1.1s ease-in-out infinite}
+  @keyframes fingerBlink{0%,100%{opacity:1;transform:translate(0,-50%)}50%{opacity:.2;transform:translate(7px,-50%)}}
+  @media (prefers-reduced-motion:reduce){.titlebar .fwd::before{animation:none}}
+  @media (max-width:560px){.titlebar .fwd::before{display:none}}
 </style>
 
-<div class="tabbar">
-  <button id="tabSch" class="active">수시 면접·발표 일정</button>
-  <button id="tabRv">면접 후기자료 검색</button>
-</div>
-
-<div id="paneSch">
 <header class="top">
   <div class="wrap">
     <div class="titlebar">
-      <h1>수시 면접·발표 검색기</h1>
-      <span class="sub">2027학년도 수시모집 · 학생부종합 / 논술 / 학생부교과(한양대·외대)</span>
+      <h1><i class="mk"><b></b><b></b><b></b><b></b></i>수시 면접·발표 검색기</h1>
+      <a class="fwd" href="https://gghsinterview-pariro.vercel.app/" target="_blank" rel="noopener">면접 후기 검색기</a>
     </div>
     <div class="searchrow">
       <span class="icon">
@@ -330,66 +314,6 @@
     </div>
   </section>
 </main>
-</div>
-
-<div id="paneRv" hidden>
-<header class="top">
-  <div class="wrap">
-    <div class="titlebar">
-      <h1>면접 후기자료 검색</h1>
-      <span class="sub">교내 선생님 전용 · 학교 계정 로그인 필요</span>
-    </div>
-    <div class="rv-bar">
-      <input id="rvQ" type="text" placeholder="대학·학과·전형 검색 (예: 건국, 철학, 자기추천)" autocomplete="off">
-      <select id="rvY"></select>
-    </div>
-  </div>
-</header>
-<main>
-  <div class="rv-count" id="rvCount"></div>
-  <div id="rvList"></div>
-  <div class="rv-note">후기 파일은 학교 구글 드라이브에 있으며, 학교 계정으로 로그인한 선생님만 열 수 있습니다. 이 파일을 외부에 공유하지 마세요.</div>
-</main>
-</div>
-
-<script>
-/*REVIEWS_START*/
-var REVIEWS = [
-  {"year":"2026","univ":"가나대","dept":"자기추천 연극영화","link":"https://drive.google.com/file/d/AAAAAAAAAAAAAAAAAAAAAAAAAAAA/view"},
-  {"year":"2025","univ":"가나대","dept":"고른기회 영문","link":"https://drive.google.com/file/d/BBBBBBBBBBBBBBBBBBBBBBBBBBBB/view"}
-];
-/*REVIEWS_END*/
-(function(){
-  var $=function(id){return document.getElementById(id);};
-  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function dl(u){var m=u.match(/[-\w]{25,}/);return m?'https://drive.usercontent.google.com/download?id='+m[0]+'&export=download':u;}
-  var data=REVIEWS.slice().sort(function(a,b){return b.year.localeCompare(a.year)||a.univ.localeCompare(b.univ,'ko')||a.dept.localeCompare(b.dept,'ko');});
-  var ys='<option value="">2020~2027 전체</option>';
-  for(var v=2027;v>=2020;v--)ys+='<option>'+v+'</option>';
-  $('rvY').innerHTML=ys;
-  function render(){
-    var q=$('rvQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean), y=$('rvY').value;
-    var res=data.filter(function(d){
-      var hay=(d.univ+' '+d.dept).toLowerCase();
-      return q.every(function(w){return hay.indexOf(w)!==-1;})&&(!y||d.year===y);
-    });
-    $('rvCount').textContent=res.length+'건';
-    $('rvList').innerHTML=res.length?res.map(function(d){
-      return '<div class="rv-card"><div class="t"><div class="uni">'+esc(d.univ)+'</div><div class="type">'+esc(d.dept)+'</div><div class="yr">'+esc(d.year)+'학년도</div></div>'+
-        '<a class="rv-btn rv-view" href="'+esc(d.link)+'" target="_blank" rel="noopener">열기</a>'+
-        '<a class="rv-btn rv-dl" href="'+esc(dl(d.link))+'" target="_blank" rel="noopener">다운로드</a></div>';
-    }).join(''):'<div class="rv-empty">조건에 맞는 후기가 없습니다.</div>';
-  }
-  $('rvQ').addEventListener('input',render);$('rvY').addEventListener('change',render);
-  function tab(w){
-    $('paneSch').hidden=(w!=='sch');$('paneRv').hidden=(w!=='rv');
-    $('tabSch').className=(w==='sch'?'active':'');$('tabRv').className=(w==='rv'?'active':'');
-    window.scrollTo(0,0);
-  }
-  $('tabSch').onclick=function(){tab('sch');};$('tabRv').onclick=function(){tab('rv');};
-  render();
-})();
-</script>
 
 <script>
 (function(){
@@ -489,14 +413,7 @@ var REVIEWS = [
   // 1차 발표 줄에만 붙인다. 아래 목록은 진학사 기사(2027 수시 1단계 합격자 발표일, 2026-10-15)에서
   // 발표 페이지가 이미 열린 전형만 옮긴 것이다. 대학이 이후 발표 페이지를 열면 같은 형식으로 한 줄씩 추가한다.
   // univ는 DATA의 대학명과 같아야 하고, type은 DATA의 전형명에 포함된 글자(부분 일치)다.
-  var RESULT_LINKS = [
-    {univ:'연세대',   type:'국제인재',     url:'https://www2.yonsei.ac.kr/entrance/2027/susi/pass_1st_bdbhcc/pass.asp'},
-    {univ:'연세대',   type:'기회균형',     url:'https://www2.yonsei.ac.kr/entrance/2027/susi/pass_1st_bdbhcc/pass.asp'},
-    {univ:'고려대',   type:'고른기회',     url:'https://oku.korea.ac.kr/oku/cms/FR_CON/index.do?MENU_ID=1700'},
-    {univ:'고려대',   type:'계열적합',     url:'https://oku.korea.ac.kr/oku/cms/FR_BBS_CON/BoardView.do?MENU_ID=750&CONTENTS_NO=&SITE_NO=2&BOARD_SEQ=5&BBS_SEQ=1816'},
-    {univ:'동덕여대', type:'동덕창의리더', url:'https://trs01.uwayapply.com/049XNID20VJ2CQ0000LPN4/login'},
-    {univ:'성균관대', type:'성균인재전형(스포츠과학과)', url:'https://admission.skku.edu/netfunnel.html?url=%2Fadmission%2Fhtml%2Frolling%2Fpass.html'}
-  ];
+  var RESULT_LINKS = [];  // 결과 조회 버튼은 모두 ADMISSION_URL(대학 입학처 홈페이지)로 연결
   // 대학별 입학처(또는 대학) 홈페이지. 직접 조회 링크가 없는 전형의 "합격발표" 버튼이 여기로 연결된다.
   var ADMISSION_URL = {
     "가천대": "https://admission.gachon.ac.kr",
@@ -514,7 +431,7 @@ var REVIEWS = [
     "동국대": "https://ipsi.dongguk.edu",
     "동덕여대": "https://ipsi.dongduk.ac.kr",
     "명지대": "https://iphak.mju.ac.kr",
-    "부산교육대학교": "https://www.bnue.ac.kr",
+    "부산교육대학교": "https://enter.bnue.ac.kr",
     "삼육대": "https://ipsi.syu.ac.kr",
     "상명대": "https://admission.smu.ac.kr",
     "서강대": "https://admission.sogang.ac.kr",
@@ -536,16 +453,16 @@ var REVIEWS = [
     "인하대": "https://admission.inha.ac.kr",
     "장로회신학대학교": "https://www.puts.ac.kr/ipsi/db/db_admission_v1/",
     "전북대학교": "https://enter.jbnu.ac.kr",
-    "전주교육대학교": "https://www.jnue.ac.kr",
+    "전주교육대학교": "https://enter.jnue.kr",
     "중앙대": "https://admission.cau.ac.kr",
     "진주교육대학교": "https://enter.cue.ac.kr",
     "차의과학대학교": "https://admission.cha.ac.kr",
     "총신대학교": "https://admission.csu.ac.kr",
-    "한국예술종합학교": "https://www.karts.ac.kr",
+    "한국예술종합학교": "https://www.karts.ac.kr/main/appl.do",
     "한국외대": "https://adms.hufs.ac.kr/index.do",
     "한국외대(글로벌)": "https://adms.hufs.ac.kr/index.do",
-    "한국항공대": "https://www.kau.ac.kr",
-    "한동대": "https://www.handong.edu",
+    "한국항공대": "https://ibhak.kau.ac.kr",
+    "한동대": "https://admissions.handong.edu",
     "한양대": "https://go.hanyang.ac.kr",
     "한양대(에리카)": "https://go.hanyang.ac.kr",
     "홍익대": "https://ibsiweb.hongik.ac.kr"
